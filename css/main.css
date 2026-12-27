@@ -699,26 +699,39 @@
         margin-block: var(--space-s) 0;
     }
 
-    /* Картки рядами */
+    /* Сітка каталогу */
     .catalog__list {
-        display: flex;
-        flex-wrap: wrap;
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(min(100%, 16rem), 1fr));
         gap: var(--space-l);
-        padding-inline: var(--space-m);
+        padding: 0;
+        list-style: none;
     }
 
     .catalog__list>li {
-        display: flex;
-        flex: 1 1 16rem;
+        display: grid;
         min-inline-size: 0;
         margin: 0;
     }
 
     .catalog__list .movie-card {
-        flex: 1;
         width: auto;
         min-inline-size: 0;
         margin: 0;
+    }
+
+    .movie-card img {
+        inline-size: 100%;
+        block-size: auto;
+        aspect-ratio: 2 / 3;
+        object-fit: cover;
+    }
+
+    /* Порожній стан */
+    .catalog__list>.catalog__empty {
+        grid-column: 1 / -1;
+        text-align: center;
+        color: var(--color-muted);
     }
 
     /* Сторінка деталей */
