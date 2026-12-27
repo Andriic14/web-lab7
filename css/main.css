@@ -815,6 +815,55 @@
     .form__actions button {
         margin: 0;
     }
+
+    /* Каркас сторінки */
+    body {
+        display: grid;
+        grid-template-areas:
+            "header"
+            "main"
+            "footer";
+        grid-template-rows: auto 1fr auto;
+        grid-template-columns: minmax(0, 1fr);
+        min-block-size: 100dvh;
+    }
+
+    body:has(> aside) {
+        grid-template-areas:
+            "header"
+            "main"
+            "aside"
+            "footer";
+        grid-template-rows: auto 1fr auto auto;
+    }
+
+    .site-header {
+        grid-area: header;
+    }
+
+    main {
+        grid-area: main;
+        inline-size: 100%;
+        max-inline-size: 80rem;
+        margin-inline: auto;
+        padding-inline: var(--space-l);
+    }
+
+    body>aside {
+        grid-area: aside;
+        inline-size: 100%;
+        max-inline-size: 80rem;
+        margin-inline: auto;
+        padding-inline: var(--space-l);
+    }
+
+    .site-footer {
+        grid-area: footer;
+    }
+
+    main.prose {
+        max-inline-size: 65ch;
+    }
 }
 
 /* 4. Допоміжні класи */
