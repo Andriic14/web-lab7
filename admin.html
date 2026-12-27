@@ -141,7 +141,7 @@
         <section id="add">
             <h2>Додати елемент</h2>
             <p>Поля з позначкою «обов'язкове» потрібно заповнити.</p>
-            <form class="form" id="item-form" action="admin.html" method="get">
+            <form class="form form--grid" id="item-form" action="admin.html" method="get">
                 <fieldset>
                     <legend>Основні дані</legend>
                     <div>
@@ -157,12 +157,16 @@
                             чотири цифри.</p>
                     </div>
 
-                    <fieldset>
+                    <fieldset class="form__options">
                         <legend>Тип (обов'язкове)</legend>
-                        <input id="item-type-movie" name="type" type="radio" value="movie" required>
-                        <label for="item-type-movie">Фільм</label>
-                        <input id="item-type-series" name="type" type="radio" value="series">
-                        <label for="item-type-series">Серіал</label>
+                        <span class="form__option">
+                            <input id="item-type-movie" name="type" type="radio" value="movie" required>
+                            <label for="item-type-movie">Фільм</label>
+                        </span>
+                        <span class="form__option">
+                            <input id="item-type-series" name="type" type="radio" value="series">
+                            <label for="item-type-series">Серіал</label>
+                        </span>
                     </fieldset>
 
                     <div>
