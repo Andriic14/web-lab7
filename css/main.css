@@ -877,6 +877,33 @@
     main.prose {
         max-inline-size: 65ch;
     }
+
+    /* Підсітка карток */
+    .catalog__list>li:has(> .movie-card),
+    .catalog__list .movie-card {
+        display: grid;
+        grid-row: span 5;
+        grid-template-rows: subgrid;
+        row-gap: var(--space-s);
+    }
+
+    .catalog__list .movie-card>* {
+        margin-block: 0;
+        min-inline-size: 0;
+    }
+
+    .movie-card__footer {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        align-self: end;
+        gap: var(--space-s);
+    }
+
+    .movie-card__footer .movie-card__specs {
+        align-self: stretch;
+        margin: 0;
+    }
 }
 
 /* 4. Допоміжні класи */
