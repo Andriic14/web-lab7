@@ -381,22 +381,6 @@
         font-size: 0.875rem;
     }
 
-    /* Список визначень */
-    .specs dt {
-        float: inline-start;
-        clear: both;
-        inline-size: 10rem;
-        padding-block: var(--space-s);
-        color: var(--color-muted);
-        font-weight: bold;
-    }
-
-    .specs dd {
-        margin: 0;
-        padding-block: var(--space-s);
-        border-block-end: 1px solid var(--color-border);
-    }
-
     /* Таблиця порівняння */
     .data-table caption {
         margin-block-end: var(--space-s);
@@ -734,14 +718,6 @@
         color: var(--color-muted);
     }
 
-    /* Сторінка деталей */
-    .details-top {
-        display: flex;
-        flex-wrap: wrap;
-        align-items: flex-start;
-        gap: var(--space-l);
-    }
-
     .details-top__media {
         flex: 1 1 16rem;
         max-inline-size: 22rem;
@@ -757,22 +733,6 @@
 
     .details-top__info {
         flex: 1 1 20rem;
-        min-inline-size: 0;
-    }
-
-    .specs {
-        display: flex;
-        flex-wrap: wrap;
-    }
-
-    .specs dt {
-        flex: 0 0 8rem;
-        inline-size: auto;
-        border-block-end: 1px solid var(--color-border);
-    }
-
-    .specs dd {
-        flex: 1 1 calc(100% - 8rem);
         min-inline-size: 0;
     }
 
@@ -903,6 +863,49 @@
     .movie-card__footer .movie-card__specs {
         align-self: stretch;
         margin: 0;
+    }
+
+    /* Сітка сторінки деталей */
+    .details {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 28rem), 1fr));
+        align-content: start;
+        align-items: start;
+        column-gap: var(--space-l);
+    }
+
+    .details>* {
+        grid-column: 1 / -1;
+        min-inline-size: 0;
+    }
+
+    .details>.details-top__media,
+    .details>.details-top__info {
+        grid-column: auto;
+    }
+
+    .details>.details-top__media {
+        justify-self: center;
+        inline-size: 100%;
+    }
+
+    /* Список характеристик */
+    .specs {
+        display: grid;
+        grid-template-columns: max-content minmax(0, 1fr);
+    }
+
+    .specs dt,
+    .specs dd {
+        margin: 0;
+        padding-block: var(--space-s);
+        border-block-end: 1px solid var(--color-border);
+    }
+
+    .specs dt {
+        padding-inline-end: var(--space-l);
+        color: var(--color-muted);
+        font-weight: bold;
     }
 }
 
